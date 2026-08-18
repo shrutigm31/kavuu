@@ -1,0 +1,401 @@
+/* ===========================
+   Birthday Surprise Website
+   style.css
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff0080, #7928ca, #00c6ff, #ff6b6b);
+    background-size: 400% 400%;
+    animation: bgAnimation 15s ease infinite;
+}
+
+/* Animated Background */
+
+@keyframes bgAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+}
+
+/* Glass Container */
+
+.container {
+
+    width: 90%;
+    max-width: 700px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(15px);
+
+    background: rgba(255, 255, 255, .12);
+
+    border: 1px solid rgba(255, 255, 255, .2);
+
+    box-shadow: 0 25px 50px rgba(0, 0, 0, .35);
+
+}
+
+/* Heading */
+
+.title {
+
+    color: #fff;
+
+    font-size: 55px;
+
+    font-weight: 700;
+
+    text-shadow: 0 0 20px rgba(255, 255, 255, .7);
+
+}
+
+.subtitle {
+
+    color: white;
+
+    margin-top: 15px;
+
+    font-size: 20px;
+
+}
+
+/* Gift */
+
+.gift-box {
+
+    margin: 45px auto;
+
+    font-size: 120px;
+
+    cursor: pointer;
+
+    animation: giftBounce 2s infinite;
+
+}
+
+@keyframes giftBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+}
+
+/* Button */
+
+#startBtn {
+
+    padding: 16px 40px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: #ff4081;
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: .4s;
+
+}
+
+#startBtn:hover {
+
+    transform: scale(1.08);
+
+    background: #ff0066;
+
+    box-shadow: 0 0 25px #ff0066;
+
+}
+
+/* Music Button */
+
+#musicBtn {
+
+    position: fixed;
+
+    right: 20px;
+
+    bottom: 20px;
+
+    width: 60px;
+
+    height: 60px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    cursor: pointer;
+
+    font-size: 24px;
+
+    box-shadow: 0 0 20px rgba(0, 0, 0, .3);
+
+}
+
+#musicBtn:hover {
+
+    transform: rotate(20deg) scale(1.1);
+
+}
+
+/* Loader */
+
+#loader {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #000;
+
+    color: white;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 9999;
+
+    animation: fadeOut 3s forwards;
+
+}
+
+@keyframes fadeOut {
+
+    0%,
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+
+        opacity: 0;
+
+        visibility: hidden;
+
+    }
+
+}
+
+/* Floating Hearts */
+
+#hearts {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+}
+
+.heart {
+
+    position: absolute;
+
+    bottom: -50px;
+
+    color: #ff4d88;
+
+    font-size: 25px;
+
+    animation: heartFloat linear forwards;
+
+}
+
+@keyframes heartFloat {
+
+    from {
+
+        transform: translateY(0);
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        transform: translateY(-120vh);
+
+        opacity: 0;
+
+    }
+
+}
+
+/* Floating Balloons */
+
+#balloons {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+}
+
+.balloon {
+
+    position: absolute;
+
+    bottom: -150px;
+
+    font-size: 55px;
+
+    animation: balloonUp linear forwards;
+
+}
+
+@keyframes balloonUp {
+
+    from {
+
+        transform: translateY(0);
+
+    }
+
+    to {
+
+        transform: translateY(-130vh);
+
+    }
+
+}
+
+/* Responsive */
+
+@media(max-width:992px) {
+
+    .title {
+
+        font-size: 45px;
+
+    }
+
+    .gift-box {
+
+        font-size: 90px;
+
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .container {
+
+        padding: 25px;
+
+    }
+
+    .title {
+
+        font-size: 36px;
+
+    }
+
+    .subtitle {
+
+        font-size: 18px;
+
+    }
+
+    .gift-box {
+
+        font-size: 80px;
+
+    }
+
+    #startBtn {
+
+        width: 100%;
+
+        font-size: 18px;
+
+    }
+
+}
+
+@media(max-width:480px) {
+
+    .title {
+
+        font-size: 28px;
+
+    }
+
+    .subtitle {
+
+        font-size: 15px;
+
+    }
+
+    .gift-box {
+
+        font-size: 65px;
+
+    }
+
+    #musicBtn {
+
+        width: 50px;
+
+        height: 50px;
+
+        font-size: 20px;
+
+    }
+
+}

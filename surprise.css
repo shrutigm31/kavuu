@@ -1,0 +1,549 @@
+/* ===================================
+   surprise.css
+=================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+
+    scrollbar-width: none;
+    /* Firefox */
+
+    -ms-overflow-style: none;
+    /* IE */
+
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+
+    display: none;
+    /* Chrome, Edge, Safari */
+
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #ff4b91, #7b2ff7, #00c9ff);
+    background-size: 400% 400%;
+    animation: bgMove 15s ease infinite;
+    color: #fff;
+}
+
+@keyframes bgMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.main-container {
+
+    width: 80%;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 30px;
+
+    text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(255, 255, 255, .2);
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+
+}
+
+
+/* Blurred Background Image */
+
+.main-container::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(rgba(255, 255, 255, .15),
+            rgba(255, 255, 255, .15)),
+        url("birthday.jpg") center/cover no-repeat;
+
+    filter: blur(8px);
+
+    transform: scale(1.1);
+
+    z-index: -1;
+
+}
+
+
+/* Keep Content Above Background */
+
+.main-container>* {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+.birthday-title {
+    font-size: 60px;
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(255, 255, 255, .7);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px white;
+    }
+
+    to {
+        text-shadow: 0 0 30px #ffd700;
+    }
+}
+
+#friendName {
+    margin-top: 10px;
+    font-size: 30px;
+    color: #fff5c4;
+}
+
+#typingText {
+    margin: 3px auto;
+    max-width: 7000px;
+    line-height: 1.8;
+    font-size: 20px;
+    min-height: 100px;
+}
+
+.cake {
+    font-size: 60px;
+    margin: 20px 0;
+    animation: cakeBounce 2s infinite;
+}
+
+@keyframes cakeBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+#giftBtn {
+    padding: 16px 45px;
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    cursor: pointer;
+    background: #ff2f7d;
+    color: #fff;
+    transition: .3s;
+}
+
+#giftBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ff2f7d;
+}
+
+.hidden {
+    display: none;
+}
+
+#giftBox {
+    margin-top: 35px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .15);
+    animation: fadeIn .8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.buttons button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 18px;
+    background: white;
+    transition: .3s;
+}
+
+.buttons button:hover {
+    transform: translateY(-5px);
+}
+
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ==========================================
+   Stars Background
+========================================== */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -3;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffffff;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+
+    from {
+        opacity: .2;
+        transform: scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+
+}
+
+/* ==========================================
+   Floating Hearts
+========================================== */
+
+#hearts {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+.heart {
+
+    position: absolute;
+
+    bottom: -60px;
+
+    font-size: 25px;
+
+    animation: heartUp linear forwards;
+
+}
+
+@keyframes heartUp {
+
+    from {
+
+        transform: translateY(0);
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        transform: translateY(-120vh);
+
+        opacity: 0;
+
+    }
+
+}
+
+/* ==========================================
+   Floating Balloons
+========================================== */
+
+#balloons {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+.balloon {
+
+    position: absolute;
+
+    bottom: -150px;
+
+    font-size: 55px;
+
+    animation: balloonUp linear forwards;
+
+}
+
+@keyframes balloonUp {
+
+    from {
+
+        transform: translateY(0);
+
+    }
+
+    to {
+
+        transform: translateY(-130vh);
+
+    }
+
+}
+
+/* ==========================================
+   Rose Petals
+========================================== */
+
+.petal {
+
+    position: absolute;
+
+    top: -80px;
+
+    font-size: 28px;
+
+    animation: petalFall linear forwards;
+
+}
+
+@keyframes petalFall {
+
+    from {
+
+        transform: translateY(0) rotate(0deg);
+
+    }
+
+    to {
+
+        transform: translateY(120vh) rotate(360deg);
+
+    }
+
+}
+
+/* ==========================================
+   Sparkles
+========================================== */
+
+.sparkle {
+
+    position: absolute;
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow: 0 0 20px white;
+
+    animation: spark 1.5s infinite;
+
+}
+
+@keyframes spark {
+
+    0% {
+
+        transform: scale(.2);
+
+        opacity: 0;
+
+    }
+
+    50% {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform: scale(.2);
+
+        opacity: 0;
+
+    }
+
+}
+
+/* ==========================================
+   Gift Animation
+========================================== */
+
+#giftBtn {
+
+    animation: pulse 2s infinite;
+
+}
+
+@keyframes pulse {
+
+    0% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.08);
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+    }
+
+}
+
+/* ==========================================
+   Mobile Responsive
+========================================== */
+
+@media(max-width:768px) {
+
+    .birthday-title {
+
+        font-size: 38px;
+
+    }
+
+    #friendName {
+
+        font-size: 28px;
+
+    }
+
+    #typingText {
+
+        font-size: 17px;
+
+    }
+
+    .cake {
+
+        font-size: 90px;
+
+    }
+
+    .buttons {
+
+        flex-direction: column;
+
+    }
+
+    .buttons button {
+
+        width: 100%;
+
+    }
+
+}
+
+@media(max-width:480px) {
+
+    .main-container {
+
+        padding: 20px;
+
+        width: 95%;
+
+    }
+
+    .birthday-title {
+
+        font-size: 30px;
+
+    }
+
+    #friendName {
+
+        font-size: 22px;
+
+    }
+
+    .cake {
+
+        font-size: 70px;
+
+    }
+
+}

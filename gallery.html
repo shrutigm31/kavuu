@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>📸 Photo Gallery</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Gallery CSS -->
+    <link rel="stylesheet" href="gallery.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         MAIN GALLERY CONTAINER
+    =========================================== -->
+
+    <div class="gallery-container">
+
+
+        <!-- ==========================================
+             HEADING
+        =========================================== -->
+
+        <h1>
+            📸 Our Beautiful Memories ❤️
+        </h1>
+
+
+        <p>
+            Replace these images with your own memories.
+        </p>
+
+
+        <!-- ==========================================
+             PHOTO GALLERY
+        =========================================== -->
+
+        <div class="gallery">
+
+
+            <img src="1.jpeg" alt="Memory 1" onclick="openImage(this)">
+
+
+            <img src="2.jpeg" alt="Memory 2" onclick="openImage(this)">
+
+
+            <img src="3.jpeg" alt="Memory 3" onclick="openImage(this)">
+
+
+            <img src="4.jpeg" alt="Memory 4" onclick="openImage(this)">
+
+
+            <img src="5.jpeg" alt="Memory 5" onclick="openImage(this)">
+
+
+            <img src="6.jpeg" alt="Memory 6" onclick="openImage(this)">
+
+
+        </div>
+
+
+        <!-- ==========================================
+             BOTTOM NAVIGATION
+        =========================================== -->
+
+        <div class="bottom-buttons">
+
+
+            <a href="gallery.html">
+
+                <button type="button">
+                    📸 Photo Gallery
+                </button>
+
+            </a>
+
+
+            <a href="videos.html">
+
+                <button type="button">
+                    🎥 Video Gallery
+                </button>
+
+            </a>
+
+
+            <a href="letter.html">
+
+                <button type="button">
+                    💌 Letter
+                </button>
+
+            </a>
+
+
+            <a href="memories.html">
+
+                <button type="button">
+                    📖 Memories
+                </button>
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         LIGHTBOX
+    =========================================== -->
+
+    <div id="lightbox">
+
+
+        <!-- CLOSE -->
+
+        <span class="close" onclick="closeImage()" aria-label="Close">
+            ×
+        </span>
+
+
+        <!-- PREVIOUS -->
+
+        <button class="prev" onclick="previousImage()" aria-label="Previous image">
+            ❮
+        </button>
+
+
+        <!-- LARGE IMAGE -->
+
+        <img id="lightboxImage" src="" alt="Selected Memory">
+
+
+        <!-- NEXT -->
+
+        <button class="next" onclick="nextImage()" aria-label="Next image">
+            ❯
+        </button>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="gallery.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,822 @@
+/* ==========================================
+   gallery.css
+   BIRTHDAY PHOTO GALLERY
+   DESKTOP  : 3 PHOTOS PER ROW
+   TABLET   : 2 PHOTOS PER ROW
+   MOBILE   : 1 PHOTO PER ROW
+   FULL PAGE SCROLL + MOBILE LIGHTBOX
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    background: linear-gradient(135deg,
+            #ff4d8d,
+            #7c4dff,
+            #00c8ff);
+
+    background-size: 400% 400%;
+    animation: bgMove 12s infinite;
+
+    font-family: 'Poppins', sans-serif;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 10px 0 30px;
+}
+
+
+/* ==========================================
+   BACKGROUND ANIMATION
+========================================== */
+
+@keyframes bgMove {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.gallery-container {
+
+    width: 94%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    padding: 18px;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ==========================================
+   HEADING
+========================================== */
+
+.gallery-container h1 {
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 38px;
+
+    line-height: 1.2;
+
+    margin-bottom: 5px;
+}
+
+
+.gallery-container p {
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    margin: 5px 0 18px;
+}
+
+
+/* ==========================================
+   GALLERY
+   DESKTOP - 3 COLUMNS
+========================================== */
+
+.gallery {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 240px);
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding-bottom: 5px;
+}
+
+
+/* ==========================================
+   GALLERY IMAGES
+========================================== */
+
+.gallery img {
+
+    width: 240px !important;
+    height: 240px !important;
+
+    min-width: 240px;
+    min-height: 240px;
+
+    max-width: 240px;
+    max-height: 240px;
+
+    aspect-ratio: 1 / 1;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    box-shadow:
+        0 7px 16px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+
+/* ==========================================
+   HOVER
+========================================== */
+
+.gallery img:hover {
+
+    transform: scale(1.04);
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ==========================================
+   BOTTOM BUTTONS
+========================================== */
+
+.bottom-buttons {
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+
+.bottom-buttons a {
+
+    text-decoration: none;
+}
+
+
+.bottom-buttons button {
+
+    padding: 11px 25px;
+
+    border: none;
+
+    border-radius: 40px;
+
+    cursor: pointer;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 16px;
+
+    background: white;
+
+    color: #333;
+
+    transition: 0.3s;
+}
+
+
+.bottom-buttons button:hover {
+
+    transform: translateY(-3px);
+
+    background: #ffe4f0;
+}
+
+
+/* ==========================================
+   LIGHTBOX
+========================================== */
+
+#lightbox {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.95);
+
+    z-index: 99999;
+
+    overflow: hidden;
+
+    touch-action: pan-y;
+}
+
+
+/* ==========================================
+   LIGHTBOX IMAGE
+========================================== */
+
+#lightboxImage {
+
+    display: block;
+
+    max-width: 90vw;
+    max-height: 85vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 30px rgba(255, 255, 255, 0.35);
+
+    -webkit-user-drag: none;
+
+    user-select: none;
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+
+/* ==========================================
+   CLOSE BUTTON
+========================================== */
+
+.close {
+
+    position: absolute;
+
+    top: 10px;
+    right: 20px;
+
+    color: white;
+
+    font-size: 48px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    z-index: 100000;
+
+    user-select: none;
+
+    padding: 8px 12px;
+
+    transition: 0.3s;
+}
+
+
+.close:hover {
+
+    color: #ff4d88;
+
+    transform: scale(1.1);
+}
+
+
+/* ==========================================
+   PREVIOUS / NEXT
+========================================== */
+
+.prev,
+.next {
+
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 55px;
+    height: 55px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.2);
+
+    color: white;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    z-index: 100000;
+
+    transition: 0.3s;
+
+    user-select: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+.prev {
+    left: 20px;
+}
+
+
+.next {
+    right: 20px;
+}
+
+
+.prev:hover,
+.next:hover {
+
+    background: white;
+
+    color: #ff4081;
+
+    transform:
+        translateY(-50%) scale(1.1);
+}
+
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1200px) {
+
+    .gallery {
+
+        grid-template-columns:
+            repeat(3, 240px);
+
+        gap: 12px;
+    }
+
+
+    .gallery img {
+
+        width: 240px !important;
+        height: 240px !important;
+    }
+}
+
+
+/* ==========================================
+   MEDIUM DESKTOP
+========================================== */
+
+@media (min-width: 901px) and (max-width: 1199px) {
+
+    .gallery {
+
+        grid-template-columns:
+            repeat(3, 220px);
+
+        gap: 12px;
+    }
+
+
+    .gallery img {
+
+        width: 220px !important;
+        height: 220px !important;
+
+        min-width: 220px;
+        min-height: 220px;
+
+        max-width: 220px;
+        max-height: 220px;
+    }
+
+
+    .gallery-container h1 {
+
+        font-size: 34px;
+    }
+}
+
+
+/* ==========================================
+   TABLET
+   2 PHOTOS PER ROW
+========================================== */
+
+@media (max-width: 900px) {
+
+    .gallery-container {
+
+        width: 94%;
+
+        padding: 15px;
+
+        margin: 0 auto;
+    }
+
+
+    .gallery {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+        width: 100%;
+    }
+
+
+    .gallery img {
+
+        width: 100% !important;
+        height: auto !important;
+
+        min-width: 0;
+        min-height: 0;
+
+        max-width: none;
+        max-height: none;
+
+        aspect-ratio: 1 / 1;
+    }
+
+
+    .gallery-container h1 {
+
+        font-size: 32px;
+    }
+}
+
+
+/* ==========================================
+   MOBILE
+   1 PHOTO PER ROW
+========================================== */
+
+@media (max-width: 600px) {
+
+    html,
+    body {
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        height: auto;
+        min-height: 100%;
+    }
+
+
+    body {
+
+        padding: 8px 0 25px;
+    }
+
+
+    .gallery-container {
+
+        width: 94%;
+
+        padding: 12px;
+
+        margin: 0 auto;
+
+        border-radius: 20px;
+    }
+
+
+    .gallery-container h1 {
+
+        font-size: 27px;
+
+        line-height: 1.25;
+
+        margin-bottom: 5px;
+    }
+
+
+    .gallery-container p {
+
+        font-size: 13px;
+
+        line-height: 1.4;
+
+        margin-bottom: 15px;
+    }
+
+
+    /* ======================================
+       ONE IMAGE PER ROW
+    ====================================== */
+
+    .gallery {
+
+        width: 100%;
+
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+
+        justify-items: center;
+    }
+
+
+    .gallery img {
+
+        width: 100% !important;
+
+        height: auto !important;
+
+        min-width: 0 !important;
+        min-height: 0 !important;
+
+        max-width: 100% !important;
+        max-height: none !important;
+
+        aspect-ratio: 1 / 1;
+
+        border-radius: 15px;
+    }
+
+
+    /* ======================================
+       BUTTONS
+    ====================================== */
+
+    .bottom-buttons {
+
+        margin-top: 18px;
+
+        gap: 10px;
+
+        padding-bottom: 5px;
+    }
+
+
+    .bottom-buttons button {
+
+        padding: 10px 18px;
+
+        font-size: 14px;
+    }
+
+
+    /* ======================================
+       MOBILE LIGHTBOX
+    ====================================== */
+
+    #lightbox {
+
+        width: 100vw;
+        height: 100vh;
+
+        padding: 10px;
+
+        touch-action: pan-y;
+    }
+
+
+    #lightboxImage {
+
+        max-width: 84vw;
+
+        max-height: 75vh;
+
+        width: auto;
+        height: auto;
+
+        border-radius: 12px;
+    }
+
+
+    .prev,
+    .next {
+
+        width: 45px;
+        height: 45px;
+
+        font-size: 23px;
+    }
+
+
+    .prev {
+        left: 5px;
+    }
+
+
+    .next {
+        right: 5px;
+    }
+
+
+    .close {
+
+        top: 5px;
+        right: 8px;
+
+        font-size: 38px;
+
+        padding: 8px 10px;
+    }
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 400px) {
+
+    body {
+
+        padding-top: 5px;
+    }
+
+
+    .gallery-container {
+
+        width: 94%;
+
+        padding: 10px;
+    }
+
+
+    .gallery-container h1 {
+
+        font-size: 24px;
+    }
+
+
+    .gallery-container p {
+
+        font-size: 12px;
+
+        margin-bottom: 12px;
+    }
+
+
+    .gallery {
+
+        gap: 10px;
+    }
+
+
+    .gallery img {
+
+        border-radius: 13px;
+    }
+
+
+    .bottom-buttons {
+
+        gap: 8px;
+    }
+
+
+    .bottom-buttons button {
+
+        padding: 9px 15px;
+
+        font-size: 13px;
+    }
+
+
+    #lightboxImage {
+
+        max-width: 82vw;
+
+        max-height: 72vh;
+    }
+
+
+    .close {
+
+        top: 5px;
+        right: 7px;
+
+        font-size: 36px;
+    }
+
+
+    .prev,
+    .next {
+
+        width: 40px;
+        height: 40px;
+
+        font-size: 20px;
+    }
+
+
+    .prev {
+        left: 3px;
+    }
+
+
+    .next {
+        right: 3px;
+    }
+}
+
+
+/* ==========================================
+   TOUCH DEVICES
+========================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .gallery img:hover {
+
+        transform: none;
+
+        box-shadow:
+            0 7px 16px rgba(0, 0, 0, 0.25);
+    }
+
+
+    .prev:hover,
+    .next:hover {
+
+        background: rgba(255, 255, 255, 0.2);
+
+        color: white;
+
+        transform: translateY(-50%);
+    }
+
+
+    .close:hover {
+
+        color: white;
+
+        transform: none;
+    }
+}

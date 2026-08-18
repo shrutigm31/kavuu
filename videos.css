@@ -1,0 +1,338 @@
+/* ==========================================
+   BIRTHDAY VIDEOS - UPDATED
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    min-height: 100vh;
+
+    background: linear-gradient(135deg,
+            #ff4b91,
+            #7b2ff7,
+            #00c9ff);
+
+    background-size: 400% 400%;
+
+    animation: bgAnimation 15s ease infinite;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+@keyframes bgAnimation {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.video-container {
+
+    width: 94%;
+
+    max-width: 1450px;
+
+    margin: 25px auto;
+
+    padding: 25px 30px 35px;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.14);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.30);
+
+    /* Important */
+    height: auto;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.video-container h1 {
+
+    text-align: center;
+
+    color: white;
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    margin-bottom: 5px;
+}
+
+.video-container p {
+
+    text-align: center;
+
+    color: white;
+
+    font-size: 17px;
+
+    margin-bottom: 25px;
+}
+
+/* =========================
+   VIDEO GRID
+========================= */
+
+.video-grid {
+
+    display: grid;
+
+    /* EXACTLY 3 BOXES PER ROW */
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    width: 100%;
+
+    margin: 0 auto;
+}
+
+/* =========================
+   VIDEO CARD
+========================= */
+
+.video-card {
+
+    width: 100%;
+
+    padding: 10px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.25);
+
+    transition: 0.3s ease;
+
+    overflow: hidden;
+}
+
+.video-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================
+   SQUARE VIDEO
+========================= */
+
+.video-card video {
+
+    display: block;
+
+    width: 100%;
+
+    /* Makes video square */
+    aspect-ratio: 1 / 1;
+
+    height: auto;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+    background: #222;
+
+    outline: none;
+}
+
+/* =========================
+   VIDEO TITLE
+========================= */
+
+.video-card h3 {
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    padding: 10px 5px 5px;
+
+    margin: 0;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons {
+
+    width: 100%;
+
+    margin-top: 30px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+.buttons a {
+
+    text-decoration: none;
+}
+
+.buttons button {
+
+    padding: 13px 30px;
+
+    border: none;
+
+    border-radius: 40px;
+
+    background: white;
+
+    color: #333;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    min-width: 150px;
+
+    transition: 0.3s ease;
+
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.20);
+}
+
+.buttons button:hover {
+
+    transform: scale(1.05);
+
+    background: #ffe4ef;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+
+    .video-container {
+
+        width: 94%;
+
+        padding: 25px;
+    }
+
+    .video-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 18px;
+    }
+
+    .video-container h1 {
+
+        font-size: 36px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+
+    .video-container {
+
+        width: 94%;
+
+        margin: 15px auto;
+
+        padding: 20px 15px 30px;
+
+        border-radius: 20px;
+    }
+
+    .video-container h1 {
+
+        font-size: 28px;
+    }
+
+    .video-container p {
+
+        font-size: 14px;
+
+        margin-bottom: 20px;
+    }
+
+    .video-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .video-card h3 {
+
+        font-size: 16px;
+    }
+
+    .buttons {
+
+        margin-top: 25px;
+
+        gap: 12px;
+    }
+
+    .buttons button {
+
+        width: 100%;
+
+        max-width: 250px;
+    }
+}

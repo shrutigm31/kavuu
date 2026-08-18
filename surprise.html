@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🎉 Happy Birthday 🎂</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="surprise.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div id="stars"></div>
+    <div id="hearts"></div>
+    <div id="balloons"></div>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Music -->
+    <audio id="birthdayMusic" autoplay loop>
+        <source src="assets/music/song.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Main Content -->
+    <div class="main-container">
+
+        <h1 class="birthday-title">
+            🎉 Happy Birthday 🎂
+        </h1>
+
+        <h2 id="friendName">
+            Dear Friend ❤️
+        </h2>
+
+        <p id="typingText"></p>
+
+        <div class="cake">
+            🎂
+        </div>
+
+        <button id="giftBtn">
+            🎁 Open Your Gift
+        </button>
+
+        <div id="giftBox" class="hidden">
+
+            <h2>💖 A Special Surprise 💖</h2>
+
+            <p>
+                Wishing you endless happiness,
+                success, love, and unforgettable memories.
+                May every dream you have come true.
+                Happy Birthday! 🎉❤️
+            </p>
+
+        </div>
+
+        <div class="buttons">
+
+            <a href="gallery.html">
+                <button>📸 Photo Gallery</button>
+            </a>
+
+            <a href="videos.html">
+                <button>🎥 Video Gallery</button>
+            </a>
+
+            <a href="letter.html">
+                <button>💌 Love Letter</button>
+            </a>
+
+            <a href="memories.html">
+                <button>📖 Memories</button>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="surprise.js"></script>
+    <script src="fireworks.js"></script>
+    <script src="confetti.js"></script>
+
+</body>
+
+</html>

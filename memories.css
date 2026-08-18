@@ -1,0 +1,708 @@
+/* ==========================================
+   memories.css - UPDATED
+   Full image visible + proper scrolling
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================
+   HTML
+========================= */
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    min-height: 100vh;
+    width: 100%;
+
+    background: linear-gradient(135deg,
+            #ff4b91,
+            #7b2ff7,
+            #00c9ff);
+
+    background-size: 400% 400%;
+
+    animation: bgMove 15s ease infinite;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding-bottom: 50px;
+}
+
+/* =========================
+   BACKGROUND ANIMATION
+========================= */
+
+@keyframes bgMove {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.timeline-container {
+
+    width: 92%;
+    max-width: 1200px;
+
+    margin: 35px auto;
+
+    padding: 35px 25px 50px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.30);
+
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.timeline-container h1 {
+
+    color: white;
+
+    font-size: 45px;
+
+    font-weight: 700;
+
+    margin-bottom: 12px;
+
+    line-height: 1.25;
+
+    text-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.20);
+
+}
+
+/* =========================
+   SUBTITLE
+========================= */
+
+.subtitle {
+
+    color: white;
+
+    font-size: 18px;
+
+    margin-bottom: 40px;
+
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
+.timeline {
+
+    position: relative;
+
+    width: 100%;
+
+    padding: 20px 0 40px;
+
+}
+
+/* =========================
+   CENTER TIMELINE LINE
+========================= */
+
+.timeline::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 0;
+
+    bottom: 0;
+
+    width: 5px;
+
+    background: white;
+
+    transform: translateX(-50%);
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.6);
+
+}
+
+/* =========================
+   MEMORY CARD
+========================= */
+
+.memory-card {
+
+    width: 50%;
+
+    padding: 20px 40px;
+
+    position: relative;
+
+    margin-bottom: 35px;
+
+}
+
+/* LEFT CARD */
+
+.memory-card.left {
+
+    left: 0;
+
+}
+
+/* RIGHT CARD */
+
+.memory-card.right {
+
+    left: 50%;
+
+}
+
+/* =========================
+   MEMORY CONTENT
+========================= */
+
+.memory-content {
+
+    width: 100%;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    color: white;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.30);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+}
+
+/* =========================
+   CARD HOVER
+========================= */
+
+.memory-content:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.35);
+
+}
+
+/* =========================
+   MEMORY IMAGE
+   FULL IMAGE - NO CUTTING
+========================= */
+
+.memory-content img {
+
+    display: block;
+
+    width: 100%;
+
+    /*
+       Fixed image area
+       so all cards look equal
+    */
+
+    height: 300px;
+
+    /*
+       IMPORTANT:
+       contain = complete image visible
+       cover = image gets cropped
+    */
+
+    object-fit: contain;
+
+    object-position: center;
+
+    background: rgba(0, 0, 0, 0.12);
+
+    border-radius: 15px;
+
+    margin-bottom: 18px;
+
+    padding: 5px;
+
+}
+
+/* =========================
+   MEMORY TITLE
+========================= */
+
+.memory-content h2 {
+
+    margin-bottom: 12px;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+}
+
+/* =========================
+   MEMORY TEXT
+========================= */
+
+.memory-content p {
+
+    line-height: 1.7;
+
+    font-size: 16px;
+
+    color: rgba(255, 255, 255, 0.95);
+
+}
+
+/* =========================
+   TIMELINE HEART DOT
+========================= */
+
+.memory-card::after {
+
+    content: "❤️";
+
+    position: absolute;
+
+    top: 40px;
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: white;
+
+    border-radius: 50%;
+
+    font-size: 18px;
+
+    z-index: 10;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.25);
+
+}
+
+/* LEFT HEART */
+
+.memory-card.left::after {
+
+    right: -20px;
+
+}
+
+/* RIGHT HEART */
+
+.memory-card.right::after {
+
+    left: -20px;
+
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navigation {
+
+    margin-top: 35px;
+
+    padding-top: 25px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+}
+
+/* Remove underline */
+
+.navigation a {
+
+    text-decoration: none;
+
+}
+
+/* =========================
+   NAVIGATION BUTTONS
+========================= */
+
+.navigation button {
+
+    padding: 15px 30px;
+
+    border: none;
+
+    border-radius: 40px;
+
+    cursor: pointer;
+
+    background: white;
+
+    color: #333;
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+/* BUTTON HOVER */
+
+.navigation button:hover {
+
+    transform: translateY(-5px) scale(1.03);
+
+    background: #ffe4ef;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.20);
+
+}
+
+/* =========================
+   FADE ANIMATION
+========================= */
+
+.memory-content {
+
+    animation: fadeUp 0.8s ease both;
+
+}
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(40px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* =========================
+   LARGE SCREEN
+========================= */
+
+@media (min-width: 901px) {
+
+    .memory-card {
+
+        min-height: 380px;
+
+    }
+
+    .memory-content img {
+
+        height: 300px;
+
+    }
+
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .timeline-container {
+
+        width: 94%;
+
+        padding: 30px 18px 45px;
+
+    }
+
+    .timeline::before {
+
+        left: 25px;
+
+        transform: none;
+
+    }
+
+    .memory-card {
+
+        width: 100%;
+
+        left: 0 !important;
+
+        padding-left: 70px;
+
+        padding-right: 10px;
+
+        margin-bottom: 35px;
+
+    }
+
+    .memory-card::after {
+
+        left: 5px !important;
+
+        right: auto !important;
+
+    }
+
+    .memory-content img {
+
+        height: 280px;
+
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding-bottom: 30px;
+
+    }
+
+    .timeline-container {
+
+        width: 94%;
+
+        margin: 20px auto;
+
+        padding: 25px 12px 40px;
+
+        border-radius: 20px;
+
+    }
+
+    .timeline-container h1 {
+
+        font-size: 30px;
+
+    }
+
+    .subtitle {
+
+        font-size: 15px;
+
+        margin-bottom: 25px;
+
+    }
+
+    .memory-card {
+
+        padding-left: 55px;
+
+        padding-right: 5px;
+
+    }
+
+    .memory-content {
+
+        padding: 15px;
+
+        border-radius: 18px;
+
+    }
+
+    /*
+       Full image visible on mobile
+    */
+
+    .memory-content img {
+
+        width: 100%;
+
+        height: 230px;
+
+        object-fit: contain;
+
+        object-position: center;
+
+        padding: 4px;
+
+        border-radius: 12px;
+
+    }
+
+    .memory-content h2 {
+
+        font-size: 20px;
+
+    }
+
+    .memory-content p {
+
+        font-size: 14px;
+
+        line-height: 1.6;
+
+    }
+
+    .memory-card::after {
+
+        width: 35px;
+
+        height: 35px;
+
+        font-size: 16px;
+
+        left: 7px !important;
+
+    }
+
+    /* Navigation */
+
+    .navigation {
+
+        flex-direction: column;
+
+        width: 100%;
+
+        gap: 12px;
+
+    }
+
+    .navigation a {
+
+        width: 100%;
+
+    }
+
+    .navigation button {
+
+        width: 100%;
+
+        padding: 14px 20px;
+
+        font-size: 16px;
+
+    }
+
+}
+
+/* =========================
+   VERY SMALL MOBILE
+========================= */
+
+@media (max-width: 400px) {
+
+    .timeline-container h1 {
+
+        font-size: 26px;
+
+    }
+
+    .memory-card {
+
+        padding-left: 50px;
+
+    }
+
+    .memory-content {
+
+        padding: 12px;
+
+    }
+
+    .memory-content img {
+
+        height: 200px;
+
+        object-fit: contain;
+
+    }
+
+    .memory-content h2 {
+
+        font-size: 18px;
+
+    }
+
+    .memory-content p {
+
+        font-size: 13px;
+
+    }
+
+}
